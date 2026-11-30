@@ -200,7 +200,7 @@ format_mode_engine_combinations <- function(model_info) {
       ),
       .groups = "drop"
     ) |>
-    dplyr::pull(msg)
+    dplyr::pull("msg")
 }
 
 stop_missing_engine <- function(cls, call) {
