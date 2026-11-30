@@ -615,7 +615,18 @@ prepare_data <- function(object, new_data) {
   } else if (translate_from_xy_to_formula) {
     new_data <- .convert_xy_to_form_new(object$preproc, new_data)
   } else if (translate_from_xy_to_xy) {
-    new_data <- new_data[, object$preproc$x_names, drop = FALSE]
+    predictors <- object$preproc$x_names
+    if (identical(object$spec$engine, "glmnet")) {
+      missing_predictors <- setdiff(predictors, colnames(new_data))
+      if (length(missing_predictors) > 0) {
+        cli::cli_abort(c(
+          "{.arg new_data} is missing predictors used for fitting.",
+          x = "Missing columns: {.val {missing_predictors}}.",
+          i = "Expected columns: {.val {predictors}}."
+        ))
+      }
+    }
+    new_data <- new_data[, predictors, drop = FALSE]
   }
 
   encodings <- get_encoding(class(object$spec)[1])
