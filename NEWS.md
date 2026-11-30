@@ -1,6 +1,6 @@
 # parsnip (development version)
 
-* `predict()` now reports which predictor columns are missing when a glmnet model was fitted with `fit_xy()` (@ZuolinCheng, #856).
+* `predict()` now reports missing predictor columns for models fitted with `fit_xy()` that use the supplied columns directly (@ZuolinCheng, #856).
 
 # parsnip 1.7.0
 

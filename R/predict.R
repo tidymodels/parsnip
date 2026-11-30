@@ -616,15 +616,13 @@ prepare_data <- function(object, new_data) {
     new_data <- .convert_xy_to_form_new(object$preproc, new_data)
   } else if (translate_from_xy_to_xy) {
     predictors <- object$preproc$x_names
-    if (identical(object$spec$engine, "glmnet")) {
-      missing_predictors <- setdiff(predictors, colnames(new_data))
-      if (length(missing_predictors) > 0) {
-        cli::cli_abort(c(
-          "{.arg new_data} is missing predictors used for fitting.",
-          x = "Missing columns: {.val {missing_predictors}}.",
-          i = "Expected columns: {.val {predictors}}."
-        ))
-      }
+    missing_predictors <- setdiff(predictors, colnames(new_data))
+    if (length(missing_predictors) > 0) {
+      cli::cli_abort(c(
+        "{.arg new_data} is missing predictors used for fitting.",
+        x = "Missing columns: {.val {missing_predictors}}.",
+        i = "Expected columns: {.val {predictors}}."
+      ))
     }
     new_data <- new_data[, predictors, drop = FALSE]
   }
