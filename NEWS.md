@@ -1,5 +1,7 @@
 # parsnip (development version)
 
+* `set_engine()` errors for unsupported engines now list the possible mode/engine combinations (@ZuolinCheng, #574).
+
 # parsnip 1.7.0
 
 * The legacy `"keras"` engine for `linear_reg()`, `logistic_reg()`, `mlp()`, and `multinom_reg()` now declares its Python requirements (via `keras::py_require_legacy_keras()`) before Python is initialized, so reticulate can provision a working TensorFlow/tf-keras environment. parsnip does not take a new dependency on keras or reticulate to do this.

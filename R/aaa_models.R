@@ -188,9 +188,8 @@ stop_incompatible_engine <- function(spec_engs, mode, call) {
   )
 }
 
-stop_missing_engine <- function(cls, call) {
-  info <-
-    get_from_env(cls) |>
+format_mode_engine_combinations <- function(model_info) {
+  model_info |>
     dplyr::group_by(mode) |>
     dplyr::summarize(
       msg = paste0(
@@ -200,12 +199,17 @@ stop_missing_engine <- function(cls, call) {
         "}"
       ),
       .groups = "drop"
-    )
-  if (nrow(info) == 0) {
+    ) |>
+    dplyr::pull(msg)
+}
+
+stop_missing_engine <- function(cls, call) {
+  combinations <- format_mode_engine_combinations(get_from_env(cls))
+  if (length(combinations) == 0) {
     cli::cli_abort("No known engines for {.fn {cls}}.", call = call)
   }
   cli::cli_abort(
-    "Missing engine. Possible mode/engine combinations are: {info$msg}.",
+    "Missing engine. Possible mode/engine combinations are: {combinations}.",
     call = call
   )
 }
@@ -263,9 +267,11 @@ check_spec_mode_engine_val <- function(
       length(spec_engs) > 0 &&
       !(eng %in% spec_engs)
   ) {
+    combinations <- format_mode_engine_combinations(model_info)
     cli::cli_abort(
       c(
         x = "Engine {.val {eng}} is not supported for {.fn {cls}}.",
+        i = "Possible mode/engine combinations are: {combinations}.",
         i = "See {.code show_engines({.val {cls}})}."
       ),
       call = call

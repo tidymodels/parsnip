@@ -101,6 +101,7 @@
     Condition
       Error in `linear_reg()`:
       x Engine "boop" is not supported for `linear_reg()`.
+      i Possible mode/engine combinations are: quantile regression {quantreg} and regression {lm, glm, glmnet, stan, spark, keras, keras3, brulee, lmrob}.
       i See `show_engines("linear_reg")`.
 
 ---
