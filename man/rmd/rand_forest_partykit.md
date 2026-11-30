@@ -9,11 +9,11 @@ For this engine, there are multiple modes: regression, classification, and censo
 
 This model has 3 tuning parameters:
 
-- `min_n`: Minimal Node Size (type: integer, default: 20L)
-
 - `mtry`: # Randomly Selected Predictors (type: integer, default: 5L)
 
 - `trees`: # Trees (type: integer, default: 500L)
+
+- `min_n`: Minimal Node Size (type: integer, default: 20L)
 
 ## Translation from parsnip to the original package (regression)
 

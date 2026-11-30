@@ -13,10 +13,10 @@ For this engine, there is a single mode: classification
 
 This model has 3 tuning parameters:
 \itemize{
-\item \code{tree_depth}: Tree Depth (type: integer, default: 30L)
-\item \code{min_n}: Minimal Node Size (type: integer, default: 2L)
 \item \code{cost_complexity}: Cost-Complexity Parameter (type: double, default:
 0.01)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 30L)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 2L)
 }
 }
 

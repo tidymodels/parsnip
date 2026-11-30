@@ -15,10 +15,10 @@ For this engine, there is a single mode: classification
 
 This model has 4 tuning parameters:
 \itemize{
-\item \code{penalty}: Amount of Regularization (type: double, default: see below)
-\item \code{mixture}: Proportion of Lasso Penalty (type: double, default: 1.0)
 \item \code{ordinal_link}: Ordinal Link (type: character, default: logit)
 \item \code{odds_link}: Odds Link (type: character, default: cumulative)
+\item \code{penalty}: Amount of Regularization (type: double, default: see below)
+\item \code{mixture}: Proportion of Lasso Penalty (type: double, default: 1.0)
 }
 }
 

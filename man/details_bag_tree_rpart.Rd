@@ -15,11 +15,11 @@ and censored regression
 
 This model has 4 tuning parameters:
 \itemize{
-\item \code{class_cost}: Class Cost (type: double, default: (see below))
-\item \code{tree_depth}: Tree Depth (type: integer, default: 30L)
-\item \code{min_n}: Minimal Node Size (type: integer, default: 2L)
 \item \code{cost_complexity}: Cost-Complexity Parameter (type: double, default:
 0.01)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 30L)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 2L)
+\item \code{class_cost}: Class Cost (type: double, default: (see below))
 }
 
 For the \code{class_cost} parameter, the value can be a non-negative scalar

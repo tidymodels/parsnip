@@ -9,11 +9,11 @@ For this engine, there are multiple modes: classification, regression, and censo
 
 This model has 3 tuning parameters:
 
+- `cost_complexity`: Cost-Complexity Parameter (type: double, default: 0.01)
+
 - `tree_depth`: Tree Depth (type: integer, default: 30L)
 
 - `min_n`: Minimal Node Size (type: integer, default: 2L)
-
-- `cost_complexity`: Cost-Complexity Parameter (type: double, default: 0.01)
 
 ## Translation from parsnip to the original package (classification)
 

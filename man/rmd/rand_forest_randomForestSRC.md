@@ -9,11 +9,11 @@ For this engine, there is a single mode: censored regression
 
 This model has 3 tuning parameters:
 
+- `mtry`: # Randomly Selected Predictors (type: integer, default: ceiling(sqrt(n_predictors)))
+
 - `trees`: # Trees (type: integer, default: 500L)
 
 - `min_n`: Minimal Node Size (type: integer, default: 15L)
-
-- `mtry`: # Randomly Selected Predictors (type: integer, default: ceiling(sqrt(n_predictors)))
 
 ## Translation from parsnip to the original package (censored regression)
 

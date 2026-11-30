@@ -14,10 +14,10 @@ For this engine, there are multiple modes: classification and regression
 
 This model has 3 tuning parameters:
 \itemize{
-\item \code{trees}: # Trees (type: integer, default: 50L)
-\item \code{min_n}: Minimal Node Size (type: integer, default: 1)
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default: see
 below)
+\item \code{trees}: # Trees (type: integer, default: 50L)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 1)
 }
 
 \code{mtry} depends on the number of columns and the model mode. The default

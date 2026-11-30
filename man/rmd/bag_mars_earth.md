@@ -9,11 +9,11 @@ For this engine, there are multiple modes: classification and regression
 
 This model has 3 tuning parameters:
 
+- `num_terms`: # Model Terms (type: integer, default: see below)
+
 - `prod_degree`: Degree of Interaction (type: integer, default: 1L)
 
 - `prune_method`: Pruning Method (type: character, default: 'backward')
-
-- `num_terms`: # Model Terms (type: integer, default: see below)
 
 The default value of `num_terms` depends on the number of predictor columns. For a data frame `x`, the default is `min(200, max(20, 2 * ncol(x))) + 1` (see [earth::earth()] and the reference below). 
 

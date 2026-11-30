@@ -13,13 +13,13 @@ This model has 7 tuning parameters:
 
 - `penalty`: Amount of Regularization (type: double, default: 0.001)
 
-- `epochs`: # Epochs (type: integer, default: 100L)
-
 - `dropout`: Dropout Rate (type: double, default: 0.0)
 
-- `learn_rate`: Learning Rate (type: double, default: 0.01)
+- `epochs`: # Epochs (type: integer, default: 100L)
 
 - `activation`: Activation Function (type: character, default: 'relu')
+
+- `learn_rate`: Learning Rate (type: double, default: 0.01)
 
 - `mixture`: Proportion of Lasso Penalty (type: double, default: 0.0)
 

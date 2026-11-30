@@ -17,12 +17,12 @@ objects. This version of parsnip should work with either version.
 
 This model has 8 tuning parameters:
 \itemize{
-\item \code{tree_depth}: Tree Depth (type: integer, default: 6L)
-\item \code{trees}: # Trees (type: integer, default: 15L)
-\item \code{learn_rate}: Learning Rate (type: double, default: 0.3)
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default: see
 below)
+\item \code{trees}: # Trees (type: integer, default: 15L)
 \item \code{min_n}: Minimal Node Size (type: integer, default: 1L)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 6L)
+\item \code{learn_rate}: Learning Rate (type: double, default: 0.3)
 \item \code{loss_reduction}: Minimum Loss Reduction (type: double, default: 0.0)
 \item \code{sample_size}: Proportion Observations Sampled (type: double, default:
 1.0)

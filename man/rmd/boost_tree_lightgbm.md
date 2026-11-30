@@ -9,15 +9,15 @@ For this engine, there are multiple modes: regression and classification
 
 This model has 6 tuning parameters:
 
-- `tree_depth`: Tree Depth (type: integer, default: -1)
+- `mtry`: # Randomly Selected Predictors (type: integer, default: see below)
 
 - `trees`: # Trees (type: integer, default: 100)
 
-- `learn_rate`: Learning Rate (type: double, default: 0.1)
-
-- `mtry`: # Randomly Selected Predictors (type: integer, default: see below)
-
 - `min_n`: Minimal Node Size (type: integer, default: 20)
+
+- `tree_depth`: Tree Depth (type: integer, default: -1)
+
+- `learn_rate`: Learning Rate (type: double, default: 0.1)
 
 - `loss_reduction`: Minimum Loss Reduction (type: double, default: 0)
 

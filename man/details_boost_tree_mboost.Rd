@@ -17,8 +17,8 @@ This model has 5 tuning parameters:
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default: see
 below)
 \item \code{trees}: # Trees (type: integer, default: 100L)
-\item \code{tree_depth}: Tree Depth (type: integer, default: 2L)
 \item \code{min_n}: Minimal Node Size (type: integer, default: 10L)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 2L)
 \item \code{loss_reduction}: Minimum Loss Reduction (type: double, default: 0)
 }
 

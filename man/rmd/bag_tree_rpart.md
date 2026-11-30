@@ -9,13 +9,13 @@ For this engine, there are multiple modes: classification, regression, and censo
 
 This model has 4 tuning parameters:
 
-- `class_cost`: Class Cost (type: double, default: (see below))
+- `cost_complexity`: Cost-Complexity Parameter (type: double, default: 0.01)
 
 - `tree_depth`: Tree Depth (type: integer, default: 30L)
 
 - `min_n`: Minimal Node Size (type: integer, default: 2L)
 
-- `cost_complexity`: Cost-Complexity Parameter (type: double, default: 0.01)
+- `class_cost`: Class Cost (type: double, default: (see below))
 
 For the `class_cost` parameter, the value can be a non-negative scalar for a class cost (where a cost of 1 means no extra cost). This is useful for when the first level of the outcome factor is the minority class. If this is not the case, values between zero and one can be used to bias to the second level of the factor.
 

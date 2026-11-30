@@ -172,3 +172,12 @@ test_that("engine documentation uses matching prediction registrations", {
 
   expect_identical(problems, character())
 })
+
+test_that("engine documentation lists main tuning parameters in signature order", {
+  file <- test_path("..", "..", "man", "rmd", "mlp_brulee.md")
+  items <- grep("^- `.+`: .+ \\(type: ", readLines(file), value = TRUE)
+  parameters <- sub("^- `([^`]+)`:.*$", "\\1", items)
+  signature <- setdiff(names(formals(mlp)), c("mode", "engine"))
+
+  expect_identical(parameters, c(signature, "mixture"))
+})

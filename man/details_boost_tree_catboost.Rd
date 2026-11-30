@@ -15,12 +15,12 @@ For this engine, there are multiple modes: regression and classification
 
 This model has 7 tuning parameters:
 \itemize{
-\item \code{tree_depth}: Tree Depth (type: integer, default: 6L)
-\item \code{trees}: # Trees (type: integer, default: 1000L)
-\item \code{learn_rate}: Learning Rate (type: double, default: 0.03)
 \item \code{mtry}: Proportion Randomly Selected Predictors (type: double,
 default: see below)
+\item \code{trees}: # Trees (type: integer, default: 1000L)
 \item \code{min_n}: Minimal Node Size (type: integer, default: 1L)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 6L)
+\item \code{learn_rate}: Learning Rate (type: double, default: 0.03)
 \item \code{sample_size}: Proportion Observations Sampled (type: double, default:
 see below)
 \item \code{stop_iter}: # Iterations Before Stopping (type: integer, default:
