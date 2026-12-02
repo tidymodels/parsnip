@@ -38,5 +38,6 @@
     Condition
       Error in `set_engine()`:
       x Engine "wat?" is not supported for `rand_forest()`.
+      i Possible mode/engine combinations are: classification {ranger, randomForest, spark, grf}, quantile regression {grf}, and regression {ranger, randomForest, spark, grf}.
       i See `show_engines("rand_forest")`.
 

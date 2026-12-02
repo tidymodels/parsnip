@@ -30,6 +30,7 @@
     Condition
       Error in `set_engine()`:
       x Engine "wat?" is not supported for `multinom_reg()`.
+      i Possible mode/engine combinations are: classification {glmnet, spark, keras, keras3, nnet, brulee}.
       i See `show_engines("multinom_reg")`.
 
 ---

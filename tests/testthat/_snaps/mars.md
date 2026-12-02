@@ -29,6 +29,7 @@
     Condition
       Error in `set_engine()`:
       x Engine "wat?" is not supported for `mars()`.
+      i Possible mode/engine combinations are: classification {earth} and regression {earth}.
       i See `show_engines("mars")`.
 
 # submodel prediction

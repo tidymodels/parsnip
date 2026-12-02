@@ -30,6 +30,7 @@
     Condition
       Error in `set_engine()`:
       x Engine "wat?" is not supported for `mlp()`.
+      i Possible mode/engine combinations are: classification {keras, keras3, nnet, brulee, brulee_two_layer}, quantile regression {qrnn}, and regression {keras, keras3, nnet, brulee, brulee_two_layer}.
       i See `show_engines("mlp")`.
 
 # check_args() works

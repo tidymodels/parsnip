@@ -13,6 +13,7 @@
     Condition
       Error in `set_engine()`:
       x Engine "wat?" is not supported for `null_model()`.
+      i Possible mode/engine combinations are: classification {parsnip}, quantile regression {parsnip}, and regression {parsnip}.
       i See `show_engines("null_model")`.
 
 # null_model printing
