@@ -122,3 +122,26 @@ test_that("glmnet predictions work without the per-type wrappers", {
     unname(as.matrix(predict(mn_fit, hpc[1:5, ], type = "prob")))
   )
 })
+
+test_that("glmnet prediction reports missing columns after fit_xy()", {
+  skip_if_not_installed("glmnet")
+
+  x <- as.matrix(mtcars[c("hp", "wt", "disp")])
+  spec <- linear_reg(penalty = 0.1, engine = "glmnet")
+  model <- fit_xy(spec, x, mtcars$mpg)
+  incomplete <- x[, c("hp", "disp"), drop = FALSE]
+
+  expect_snapshot(predict(model, incomplete), error = TRUE)
+  expect_snapshot(predict(model, as.data.frame(incomplete)), error = TRUE)
+
+  reordered <- cbind(x[, c("disp", "hp", "wt")], extra = 0)
+  expect_equal(predict(model, reordered), predict(model, x))
+  expect_equal(
+    predict(model, Matrix::Matrix(reordered, sparse = TRUE)),
+    predict(model, x)
+  )
+  expect_equal(
+    predict(fit(spec, mpg ~ hp + wt + disp, data = mtcars), mtcars),
+    predict(model, x)
+  )
+})
