@@ -14,8 +14,8 @@ and censored regression
 
 This model has 2 tuning parameters:
 \itemize{
-\item \code{min_n}: Minimal Node Size (type: integer, default: 20L)
 \item \code{tree_depth}: Tree Depth (type: integer, default: see below)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 20L)
 }
 
 The \code{tree_depth} parameter defaults to \code{0} which means no restrictions

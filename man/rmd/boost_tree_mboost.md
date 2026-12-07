@@ -13,9 +13,9 @@ This model has 5 tuning parameters:
 
 - `trees`: # Trees (type: integer, default: 100L)
 
-- `tree_depth`: Tree Depth (type: integer, default: 2L)
-
 - `min_n`: Minimal Node Size (type: integer, default: 10L)
+
+- `tree_depth`: Tree Depth (type: integer, default: 2L)
 
 - `loss_reduction`: Minimum Loss Reduction (type: double, default: 0)
 

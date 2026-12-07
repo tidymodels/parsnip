@@ -9,9 +9,9 @@ For this engine, there is a single mode: classification
 
 This model has 2 tuning parameters:
 
-- `mixture`: Proportion of Lasso Penalty (type: double, default: see below)
-
 - `penalty`: Amount of Regularization (type: double, default: see below)
+
+- `mixture`: Proportion of Lasso Penalty (type: double, default: see below)
 
 
 By default, when not given a fixed `penalty`, [h2o::h2o.glm()] uses a heuristic approach to select the optimal value of `penalty` based on training data. Setting the engine parameter `lambda_search` to `TRUE` enables an efficient version of the grid search, see more details at <https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/algo-params/lambda_search.html>. 

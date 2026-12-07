@@ -9,13 +9,13 @@ For this engine, there is a single mode: classification
 
 This model has 4 tuning parameters:
 
-- `penalty`: Amount of Regularization (type: double, default: see below)
-
-- `mixture`: Proportion of Lasso Penalty (type: double, default: 1.0)
-
 - `ordinal_link`: Ordinal Link (type: character, default: logit)
 
 - `odds_link`: Odds Link (type: character, default: cumulative)
+
+- `penalty`: Amount of Regularization (type: double, default: see below)
+
+- `mixture`: Proportion of Lasso Penalty (type: double, default: 1.0)
 
 ## Translation from parsnip to the original package
 

@@ -14,10 +14,10 @@ For this engine, there is a single mode: censored regression
 
 This model has 3 tuning parameters:
 \itemize{
-\item \code{trees}: # Trees (type: integer, default: 500L)
-\item \code{min_n}: Minimal Node Size (type: integer, default: 15L)
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default:
 ceiling(sqrt(n_predictors)))
+\item \code{trees}: # Trees (type: integer, default: 500L)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 15L)
 }
 }
 

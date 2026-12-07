@@ -172,3 +172,26 @@ test_that("engine documentation uses matching prediction registrations", {
 
   expect_identical(problems, character())
 })
+
+test_that("engine documentation lists main tuning parameters in signature order", {
+  topic <- "details_mlp_brulee.Rd"
+  source <- test_path("..", "..", "man", topic)
+  if (file.exists(source)) {
+    rd <- tools::parse_Rd(source)
+  } else {
+    rd <- tools::Rd_db("parsnip")[[topic]]
+  }
+
+  has_tag <- function(node, tag) identical(attr(node, "Rd_tag"), tag)
+  details <- Find(\(node) has_tag(node, "\\details"), rd)
+  tuning <- Find(\(node) {
+    has_tag(node, "\\subsection") &&
+      identical(as.character(node[[1]][[1]]), "Tuning Parameters")
+  }, details)
+  items <- Find(\(node) has_tag(node, "\\itemize"), tuning[[2]])
+  codes <- Filter(\(node) has_tag(node, "\\code"), items)
+  parameters <- vapply(codes, \(node) as.character(node[[1]]), character(1))
+  signature <- setdiff(names(formals(mlp)), c("mode", "engine"))
+
+  expect_identical(parameters, c(signature, "mixture"))
+})

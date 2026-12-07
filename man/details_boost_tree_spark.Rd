@@ -15,12 +15,12 @@ regression. However, multiclass classification is not supported yet.
 
 This model has 7 tuning parameters:
 \itemize{
-\item \code{tree_depth}: Tree Depth (type: integer, default: 5L)
-\item \code{trees}: # Trees (type: integer, default: 20L)
-\item \code{learn_rate}: Learning Rate (type: double, default: 0.1)
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default: see
 below)
+\item \code{trees}: # Trees (type: integer, default: 20L)
 \item \code{min_n}: Minimal Node Size (type: integer, default: 1L)
+\item \code{tree_depth}: Tree Depth (type: integer, default: 5L)
+\item \code{learn_rate}: Learning Rate (type: double, default: 0.1)
 \item \code{loss_reduction}: Minimum Loss Reduction (type: double, default: 0.0)
 \item \code{sample_size}: # Observations Sampled (type: integer, default: 1.0)
 }

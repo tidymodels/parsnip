@@ -42,6 +42,9 @@ make_mode_list <- function(mod, eng) {
 }
 
 make_parameter_list <- function(x, defaults) {
+  model <- get(parsnip:::mod_type(x), mode = "function")
+  argument_order <- names(formals(model))
+
   x |>
     tune::tunable() |>
     dplyr::select(-source, -component, -component_id, parsnip = name) |>
@@ -51,6 +54,7 @@ make_parameter_list <- function(x, defaults) {
       type = purrr::map_chr(dials, ~ .x$type)
     ) |>
     dplyr::inner_join(defaults, by = "parsnip") |>
+    dplyr::arrange(match(parsnip, argument_order)) |>
     dplyr::mutate(
       item =
         glue::glue("- `{parsnip}`: {label} (type: {type}, default: {default})\n\n")

@@ -9,11 +9,11 @@ For this engine, there are multiple modes: classification and regression
 
 This model has 3 tuning parameters:
 
+- `mtry`: # Randomly Selected Predictors (type: integer, default: see below)
+
 - `trees`: # Trees (type: integer, default: 50L)
 
 - `min_n`: Minimal Node Size (type: integer, default: 1)
-
-- `mtry`: # Randomly Selected Predictors (type: integer, default: see below)
 
 `mtry` depends on the number of columns and the model mode. The default in [h2o::h2o.randomForest()] is `floor(sqrt(ncol(x)))` for classification and `floor(ncol(x)/3)` for regression.
 

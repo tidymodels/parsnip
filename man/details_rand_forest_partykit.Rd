@@ -15,9 +15,9 @@ and censored regression
 
 This model has 3 tuning parameters:
 \itemize{
-\item \code{min_n}: Minimal Node Size (type: integer, default: 20L)
 \item \code{mtry}: # Randomly Selected Predictors (type: integer, default: 5L)
 \item \code{trees}: # Trees (type: integer, default: 500L)
+\item \code{min_n}: Minimal Node Size (type: integer, default: 20L)
 }
 }
 
