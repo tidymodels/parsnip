@@ -557,33 +557,50 @@ mcqrnn_train <- function(x, y, ..., trace, tau) {
     y <- matrix(y, ncol = 1)
   }
   dots <- list(...)
-  if (any(grepl("^Th", names(dots)))) {
-    if (any(names(dots) == "Th") && dots$Th != "sigmoid") {
-      act_fun <- try(
-        utils::getFromNamespace(dots$Th, ns = "qrnn"),
-        silent = TRUE
-      )
-      if (inherits(act_fun, "try-error")) {
-        cli::cli_abort(
-          "Could not find an activation function called {.fn {dots$Th}} in the {.pkg qrnn} package."
-        )
-      }
-      dots$Th <- act_fun
-    }
-    if (any(names(dots) == "Th.prime") && dots$Th != "sigmoid.prime") {
-      deriv_nm <- paste0(dots$Th, ".prime")
-      act_deriv_fun <- try(
-        utils::getFromNamespace(deriv_nm, ns = "qrnn"),
-        silent = TRUE
-      )
-      if (inherits(act_deriv_fun, "try-error")) {
-        cli::cli_abort(
-          "Could not find an activation gradient function called {.fn {dots$Th}} in the {.pkg qrnn} package."
-        )
-      }
-      dots$Th.prime <- act_deriv_fun
+  if ("Th" %in% names(dots) && rlang::is_string(dots[["Th"]])) {
+    act_nm <- dots[["Th"]]
+    dots[["Th"]] <- get_qrnn_fn(act_nm, kind = "activation")
+    if (is.null(dots[["Th.prime"]])) {
+      dots[["Th.prime"]] <- paste0(act_nm, ".prime")
     }
   }
+  if ("Th.prime" %in% names(dots) && rlang::is_string(dots[["Th.prime"]])) {
+    dots[["Th.prime"]] <- get_qrnn_fn(
+      dots[["Th.prime"]],
+      kind = "activation gradient"
+    )
+  }
+
+  method_val <- dots[["method"]]
+  is_adam_method <- !is.null(method_val) &&
+    isTRUE(tryCatch(
+      identical(match.arg(method_val, c("nlm", "adam")), "adam"),
+      error = function(e) FALSE
+    ))
+  uses_adam <- !is.null(dots[["n.hidden2"]]) && is_adam_method
+
+  if (!uses_adam) {
+    adam_only <- c("alpha", "iterbreak", "minibatch")
+    present_adam <- intersect(adam_only, names(dots))
+    if (length(present_adam) > 0) {
+      warn_adam <- present_adam[
+        !vapply(dots[present_adam], is.null, logical(1))
+      ]
+      if (length(warn_adam) > 0) {
+        display_args <- ifelse(warn_adam == "alpha", "learn_rate", warn_adam)
+        cli::cli_warn(
+          c(
+            "!" = "{cli::qty(display_args)}The argument{?s} {.arg {display_args}} \
+                   {?is/are} only used when {.arg n.hidden2} is set and \
+                   {.code method = \"adam\"} and will be ignored."
+          ),
+          class = "parsnip_qrnn_adam_arg_warning"
+        )
+      }
+      dots[present_adam] <- NULL
+    }
+  }
+
   cl <- rlang::call2(
     "mcqrnn.fit",
     .ns = "qrnn",
@@ -594,4 +611,15 @@ mcqrnn_train <- function(x, y, ..., trace, tau) {
     !!!dots
   )
   rlang::eval_tidy(cl)
+}
+
+get_qrnn_fn <- function(name, kind = "activation", call = rlang::caller_env()) {
+  fn <- try(utils::getFromNamespace(name, ns = "qrnn"), silent = TRUE)
+  if (inherits(fn, "try-error") || !is.function(fn)) {
+    cli::cli_abort(
+      "Could not find an {kind} function called {.fn {name}} in the {.pkg qrnn} package.",
+      call = call
+    )
+  }
+  fn
 }

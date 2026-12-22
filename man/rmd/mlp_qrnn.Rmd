@@ -38,12 +38,13 @@ param$item
 ```
 
 
-*Note*: the learning rate is only used when `method = "adam"`. 
+*Note*: the learning rate is only used when `method = "adam"` and `n.hidden2` is specified. 
 
 Other engine arguments of interest: 
 
  - `n.trials`: number of repeated trials used to avoid local minima.
- - `method`: The optimization technique (`"nlm"` or `"adam"`).
+ - `n.hidden2`: number of hidden units in the second hidden layer.
+ - `method`: The optimization technique (`"nlm"` or `"adam"`, where `"adam"` is only used when `n.hidden2` is specified).
  - `iterbreak`: the maximum number of ADAM iterations without progress before the optimization is stopped. 
  - `minibatch`: the batch size for ADAM.
 
