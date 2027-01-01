@@ -9,7 +9,7 @@
 \usage{
 nullmodel(x, ...)
 
-\method{nullmodel}{default}(x = NULL, y, quantile_levels = NULL, ...)
+\method{nullmodel}{default}(x = NULL, y, quantile_levels = NULL, weights = NULL, ...)
 
 \method{print}{nullmodel}(x, ...)
 
@@ -26,6 +26,10 @@ outcomes.}
 
 \item{quantile_levels}{A numeric vector of probabilities used to compute
 outcome quantiles. When \code{NULL}, the mean is computed for numeric outcomes.}
+
+\item{weights}{An optional numeric vector of case weights with one value per
+outcome. These are used to compute weighted means or weighted class
+proportions and cannot be used with \code{quantile_levels}.}
 
 \item{object}{An object of class \code{nullmodel}.}
 
@@ -64,6 +68,10 @@ simplest model possible given a training set: a single mean or set of
 quantiles for numeric outcomes and the most prevalent class for factor
 outcomes. When class probabilities are requested, the percentage of the
 training set samples with the most prevalent class is returned.
+
+When \code{weights} are given, the mean is the weighted mean, the class proportions
+are the shares of the total weight, and the most prevalent class is the one
+with the largest total weight.
 }
 \examples{
 \dontshow{if (!parsnip:::is_cran_check()) withAutoprint(\{ # examplesIf}

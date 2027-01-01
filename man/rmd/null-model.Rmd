@@ -29,6 +29,14 @@ null_model() |>
   translate()
 ```
 
+## Case weights
+
+```{r}
+#| child: template-uses-case-weights.Rmd
+```
+
+Case weights are supported for the `"regression"` and `"classification"` modes, but not for `"quantile regression"`. For regression, the prediction is the weighted mean of the outcome. For classification, the class probabilities are the shares of the total weight for each class and the predicted class is the one with the largest total weight.
+
 ## Prediction types
 
 ```{r}
