@@ -24,7 +24,7 @@ set_fit(
   mode = "regression",
   value = list(
     interface = "matrix",
-    protect = c("x", "y"),
+    protect = c("x", "y", "weights"),
     func = c(fun = "nullmodel", pkg = "parsnip"),
     defaults = list()
   )
@@ -72,7 +72,7 @@ set_fit(
   mode = "classification",
   value = list(
     interface = "matrix",
-    protect = c("x", "y"),
+    protect = c("x", "y", "weights"),
     func = c(fun = "nullmodel", pkg = "parsnip"),
     defaults = list()
   )

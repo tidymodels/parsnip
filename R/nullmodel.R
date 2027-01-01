@@ -9,6 +9,10 @@
 #' outcomes. When class probabilities are requested, the percentage of the
 #' training set samples with the most prevalent class is returned.
 #'
+#' When `weights` are given, the mean is the weighted mean, the class proportions
+#' are the shares of the total weight, and the most prevalent class is the one
+#' with the largest total weight.
+#'
 #' @aliases nullmodel nullmodel.default predict.nullmodel
 #' @param x An optional matrix or data frame of predictors. These values are
 #' not used in the model fit.
@@ -16,6 +20,9 @@
 #' outcomes.
 #' @param quantile_levels A numeric vector of probabilities used to compute
 #' outcome quantiles. When `NULL`, the mean is computed for numeric outcomes.
+#' @param weights An optional numeric vector of case weights with one value per
+#' outcome. These are used to compute weighted means or weighted class
+#' proportions and cannot be used with `quantile_levels`.
 #' @param \dots Optional arguments (not yet used).
 #' @param object An object of class `nullmodel`.
 #' @param new_data A matrix or data frame of predictors, only used to determine
@@ -54,7 +61,15 @@ nullmodel <- function(x, ...) UseMethod("nullmodel")
 
 #' @export
 #' @rdname nullmodel
-nullmodel.default <- function(x = NULL, y, quantile_levels = NULL, ...) {
+nullmodel.default <- function(
+  x = NULL,
+  y,
+  quantile_levels = NULL,
+  weights = NULL,
+  ...
+) {
+  check_nullmodel_weights(weights, y, quantile_levels)
+
   lvls <- NULL
   pct <- NULL
 
@@ -66,14 +81,26 @@ nullmodel.default <- function(x = NULL, y, quantile_levels = NULL, ...) {
     )
   } else if (is.factor(y)) {
     lvls <- levels(y)
-    tab <- table(y)
+    if (is.null(weights)) {
+      tab <- table(y)
+    } else {
+      tab <- vapply(split(as.numeric(weights), y), sum, numeric(1))
+    }
     value <- names(tab)[which.max(tab)]
     pct <- tab / sum(tab)
   } else {
-    if (is.null(dim(y))) {
-      value <- mean(y, na.rm = TRUE)
+    if (is.null(weights)) {
+      if (is.null(dim(y))) {
+        value <- mean(y, na.rm = TRUE)
+      } else {
+        value <- colMeans(y, na.rm = TRUE)
+      }
     } else {
-      value <- colMeans(y, na.rm = TRUE)
+      if (is.null(dim(y))) {
+        value <- stats::weighted.mean(y, weights, na.rm = TRUE)
+      } else {
+        value <- apply(y, 2, stats::weighted.mean, w = weights, na.rm = TRUE)
+      }
     }
   }
 
@@ -88,6 +115,33 @@ nullmodel.default <- function(x = NULL, y, quantile_levels = NULL, ...) {
     ),
     class = "nullmodel"
   )
+}
+
+check_nullmodel_weights <- function(
+  weights,
+  y,
+  quantile_levels,
+  call = rlang::caller_env()
+) {
+  if (is.null(weights)) {
+    return(invisible(NULL))
+  }
+
+  if (!is.null(quantile_levels)) {
+    cli::cli_abort(
+      "{.arg weights} cannot be used with {.arg quantile_levels}.",
+      call = call
+    )
+  }
+
+  if (!is.numeric(weights) || length(weights) != NROW(y)) {
+    cli::cli_abort(
+      "{.arg weights} must be a numeric vector with {NROW(y)} element{?s}.",
+      call = call
+    )
+  }
+
+  invisible(NULL)
 }
 
 #' @export

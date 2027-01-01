@@ -47,7 +47,7 @@ call. For this type of model, the template of the fit calls are below:
 ## Computational engine: parsnip 
 ## 
 ## Model fit template:
-## parsnip::nullmodel(x = missing_arg(), y = missing_arg())
+## parsnip::nullmodel(x = missing_arg(), y = missing_arg(), weights = missing_arg())
 }\if{html}{\out{</div>}}
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{null_model() |>
@@ -77,8 +77,24 @@ call. For this type of model, the template of the fit calls are below:
 ## Computational engine: parsnip 
 ## 
 ## Model fit template:
-## parsnip::nullmodel(x = missing_arg(), y = missing_arg())
+## parsnip::nullmodel(x = missing_arg(), y = missing_arg(), weights = missing_arg())
 }\if{html}{\out{</div>}}
+}
+
+\subsection{Case weights}{
+
+This model can utilize case weights during model fitting. To use them,
+see the documentation in \link{case_weights} and the examples
+on \code{tidymodels.org}.
+
+The \code{fit()} and \code{fit_xy()} functions have arguments called
+\code{case_weights} that expect vectors of case weights.
+
+Case weights are supported for the \code{"regression"} and \code{"classification"}
+modes, but not for \code{"quantile regression"}. For regression, the
+prediction is the weighted mean of the outcome. For classification, the
+class probabilities are the shares of the total weight for each class
+and the predicted class is the one with the largest total weight.
 }
 
 \subsection{Prediction types}{

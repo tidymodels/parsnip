@@ -320,6 +320,9 @@
       $y
       missing_arg()
       
+      $weights
+      missing_arg()
+      
 
 ---
 
@@ -330,6 +333,9 @@
       missing_arg()
       
       $y
+      missing_arg()
+      
+      $weights
       missing_arg()
       
       $keepxy

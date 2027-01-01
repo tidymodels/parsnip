@@ -180,6 +180,106 @@ test_that('classification', {
 
 # ------------------------------------------------------------------------------
 
+test_that("case weights - regression", {
+  spec <- null_model(mode = "regression")
+  wts <- seq_len(nrow(mtcars))
+
+  # Frequency weights are the same as replicating the rows
+  freq_fit <- fit(
+    spec,
+    mpg ~ disp,
+    data = mtcars,
+    case_weights = hardhat::frequency_weights(wts)
+  )
+  expect_equal(
+    predict(freq_fit, mtcars[1:2, ])$.pred,
+    rep(mean(rep(mtcars$mpg, wts)), 2)
+  )
+
+  # Importance weights are the same as intercept-only weighted least squares,
+  # with missing outcomes removed along with their weights
+  outcome <- replace(mtcars$mpg, 2, NA)
+  imp_fit <- fit_xy(
+    spec,
+    x = mtcars["disp"],
+    y = outcome,
+    case_weights = hardhat::importance_weights(wts / 7)
+  )
+  wls_fit <- lm(outcome ~ 1, weights = wts / 7)
+  expect_equal(predict(imp_fit, mtcars[1, ])$.pred, unname(coef(wls_fit)))
+
+  multi_fit <- fit(
+    spec,
+    cbind(gear, carb) ~ .,
+    data = mtcars,
+    case_weights = hardhat::frequency_weights(wts)
+  )
+  expect_equal(
+    multi_fit$fit$value,
+    colMeans(mtcars[rep(seq_along(wts), wts), c("gear", "carb")])
+  )
+})
+
+test_that("case weights - classification", {
+  spec <- null_model(mode = "classification")
+  x <- data.frame(x = 1:7)
+  y <- factor(c("a", "a", "a", "b", "b", "c", NA), levels = letters[1:4])
+  wts <- c(1L, 1L, 1L, 2L, 5L, 2L, 10L)
+  ind <- rep(1:7, wts)
+
+  wt_fit <- fit_xy(spec, x, y, case_weights = hardhat::frequency_weights(wts))
+  replicated_fit <- fit_xy(spec, x[ind, , drop = FALSE], y[ind])
+
+  # The weights change the most prevalent class from "a" to "b"
+  expect_equal(fit_xy(spec, x, y)$fit$value, "a")
+  expect_equal(wt_fit$fit$value, "b")
+  expect_equal(predict(wt_fit, x), predict(replicated_fit, x))
+  expect_equal(
+    predict(wt_fit, x, type = "prob"),
+    predict(replicated_fit, x, type = "prob")
+  )
+  expect_equal(unname(wt_fit$fit$pct), c(3, 7, 2, 0) / 12)
+})
+
+test_that("constant case weights give the unweighted results", {
+  wts <- hardhat::importance_weights(rep(0.3, nrow(hpc)))
+
+  for (mode in c("regression", "classification")) {
+    form <- if (mode == "regression") compounds ~ . else class ~ .
+    type <- if (mode == "regression") "numeric" else "prob"
+    spec <- null_model(mode = mode)
+    expect_equal(
+      predict(fit(spec, form, hpc, case_weights = wts), hpc[1, ], type = type),
+      predict(fit(spec, form, hpc), hpc[1, ], type = type)
+    )
+  }
+})
+
+test_that("unsupported or invalid case weights", {
+  expect_true(case_weights_allowed(null_model(mode = "regression")))
+  expect_true(case_weights_allowed(null_model(mode = "classification")))
+
+  quant_spec <-
+    null_model() |>
+    set_mode("quantile regression", quantile_levels = 0.5)
+  expect_snapshot(
+    error = TRUE,
+    fit(
+      quant_spec,
+      mpg ~ .,
+      data = mtcars,
+      case_weights = hardhat::importance_weights(mtcars$cyl)
+    )
+  )
+  expect_snapshot(error = TRUE, {
+    nullmodel(y = 1:3, weights = 1:3, quantile_levels = 0.5)
+    nullmodel(y = 1:3, weights = 1:2)
+    nullmodel(y = 1:3, weights = letters[1:3])
+  })
+})
+
+# ------------------------------------------------------------------------------
+
 test_that('null_model printing', {
   expect_snapshot(print(null_model(mode = "classification")))
   expect_snapshot(
